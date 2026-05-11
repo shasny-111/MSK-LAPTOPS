@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MSK LAPTOPS – Your Trusted Laptop Store</title>
+  <meta name="description" content="MSK LAPTOPS – Best laptops at the best prices in Kinniya. Shop, search and contact us on WhatsApp."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo" onclick="showPage('home')">
+      <i class="fas fa-laptop"></i>
+      <span>MSK <strong>LAPTOPS</strong></span>
+    </a>
+
+    <div class="search-bar" id="searchBarNav">
+      <input type="text" id="searchInput" placeholder="Search laptops, brands, models..." oninput="searchProducts()"/>
+      <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+    </div>
+
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')" id="navHome" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+      <a href="#" onclick="showPage('about')" id="navAbout" class="nav-link"><i class="fas fa-info-circle"></i> About Us</a>
+      <a href="#" onclick="showPage('admin')" id="navAdmin" class="nav-link" style="display:none"><i class="fas fa-cog"></i> Manage</a>
+      <a href="#" onclick="toggleLogin()" id="navLogin" class="nav-link btn-login"><i class="fas fa-user"></i> <span id="loginBtnText">Login</span></a>
+    </div>
+
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home');toggleMenu()"><i class="fas fa-home"></i> Home</a>
+    <a href="#" onclick="showPage('about');toggleMenu()"><i class="fas fa-info-circle"></i> About Us</a>
+    <a href="#" onclick="showPage('admin');toggleMenu()" id="mobileAdminLink" style="display:none"><i class="fas fa-cog"></i> Manage Products</a>
+    <a href="#" onclick="toggleLogin();toggleMenu()"><i class="fas fa-user"></i> <span id="mobileLoginText">Login</span></a>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-bolt"></i> Sri Lanka's Trusted Laptop Store</div>
+      <h1>Find Your Perfect <span class="gradient-text">Laptop</span> Today</h1>
+      <p>Premium laptops for work, gaming, and creativity. All at unbeatable prices in Kinniya.</p>
+      <div class="hero-search">
+        <input type="text" id="heroSearch" placeholder="Search by brand, model, price..." oninput="heroSearchProducts()"/>
+        <button onclick="heroSearchProducts()"><i class="fas fa-search"></i> Search</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span id="totalProducts">0</span><small>Products</small></div>
+        <div class="stat"><span>100%</span><small>Genuine</small></div>
+        <div class="stat"><span>24/7</span><small>Support</small></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="floating-card card1"><i class="fas fa-shield-alt"></i> Warranty Included</div>
+      <div class="floating-card card2"><i class="fas fa-truck"></i> Free Delivery</div>
+      <div class="laptop-3d">
+        <i class="fas fa-laptop"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Results -->
+  <div id="searchResults" class="search-results-section" style="display:none">
+    <div class="container">
+      <h2><i class="fas fa-search"></i> Search Results</h2>
+      <div class="product-grid" id="searchGrid"></div>
+      <button class="btn-secondary" onclick="clearSearch()">Clear Search</button>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section class="products-section" id="productsSection">
+    <div class="container">
+      <div class="section-header">
+        <h2>🖥️ Our Laptops</h2>
+        <p>Browse our collection of premium laptops</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('gaming',this)">🎮 Gaming</button>
+        <button class="filter-btn" onclick="filterProducts('business',this)">💼 Business</button>
+        <button class="filter-btn" onclick="filterProducts('student',this)">🎓 Student</button>
+        <button class="filter-btn" onclick="filterProducts('creative',this)">🎨 Creative</button>
+        <button class="filter-btn filter-btn-used" onclick="filterProducts('used',this)">♻️ Used Laptops</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <i class="fas fa-box-open"></i>
+        <p>No products yet. <a href="#" onclick="showPage('admin')">Add some!</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>100% Genuine</h3>
+          <p>All products are authentic with manufacturer warranty</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fab fa-whatsapp"></i></div>
+          <h3>WhatsApp Support</h3>
+          <p>Instant help via WhatsApp +94752646768</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Visit Us</h3>
+          <p>Kurijakerny-01, Kinniya – Open daily</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-tags"></i></div>
+          <h3>Best Prices</h3>
+          <p>Competitive pricing with no hidden charges</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== ABOUT PAGE ===== -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="fas fa-info-circle"></i> About MSK LAPTOPS</h1>
+      <p>Your trusted laptop partner in Kinniya, Sri Lanka</p>
+    </div>
+  </div>
+  <div class="container about-content">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon"><i class="fas fa-store"></i></div>
+        <h3>Our Store</h3>
+        <p>MSK LAPTOPS is your premier destination for laptops in Kinniya. We offer a wide range of brands including HP, Dell, Lenovo, Asus, Acer, Apple and more — all genuine, all warranted.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon"><i class="fas fa-handshake"></i></div>
+        <h3>Our Promise</h3>
+        <p>We promise genuine products, transparent pricing, and after-sales support. Your satisfaction is our top priority — always.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <h3>Find Us</h3>
+        <p><strong>Address:</strong> Kurijakerny-01, Kinniya, Sri Lanka<br/>Open 7 days a week for your convenience.</p>
+      </div>
+    </div>
+
+    <div class="contact-section">
+      <h2>📞 Contact Us</h2>
+      <div class="contact-cards">
+        <a href="https://wa.me/94752646768" target="_blank" class="contact-card whatsapp">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <strong>WhatsApp</strong>
+            <span>+94 752 646 768</span>
+          </div>
+        </a>
+        <a href="mailto:munawfersasni@gmail.com" class="contact-card gmail">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>Email</strong>
+            <span>munawfersasni@gmail.com</span>
+          </div>
+        </a>
+        <div class="contact-card location">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Address</strong>
+            <span>Kurijakerny-01, Kinniya</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN / MANAGE PAGE ===== -->
+<div id="page-admin" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="fas fa-cog"></i> Manage Products</h1>
+      <p>Add, edit, or remove laptop listings</p>
+    </div>
+  </div>
+  <div class="container admin-content">
+    <div class="admin-layout">
+
+      <!-- Add Product Form -->
+      <div class="add-form-card">
+        <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+        <form id="addProductForm" onsubmit="addProduct(event)">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="pName" placeholder="e.g. HP Pavilion 15" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Brand *</label>
+              <select id="pBrand" required>
+                <option value="">Select Brand</option>
+                <option>HP</option><option>Dell</option><option>Lenovo</option>
+                <option>Asus</option><option>Acer</option><option>Apple</option>
+                <option>MSI</option><option>Samsung</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="pCategory" required>
+                <option value="">Select Category</option>
+                <option value="gaming">Gaming</option>
+                <option value="business">Business</option>
+                <option value="student">Student</option>
+                <option value="creative">Creative</option>
+                <option value="used">♻️ Used Laptop</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price (LKR) *</label>
+              <input type="number" id="pPrice" placeholder="e.g. 150000" required min="1"/>
+            </div>
+            <div class="form-group">
+              <label>Old Price (LKR)</label>
+              <input type="number" id="pOldPrice" placeholder="e.g. 180000" min="0"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Processor</label>
+            <input type="text" id="pProcessor" placeholder="e.g. Intel Core i5-12th Gen"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>RAM</label>
+              <input type="text" id="pRam" placeholder="e.g. 8GB DDR4"/>
+            </div>
+            <div class="form-group">
+              <label>Storage</label>
+              <input type="text" id="pStorage" placeholder="e.g. 512GB SSD"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" id="pImage" placeholder="https://example.com/laptop.jpg"/>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="pDesc" rows="3" placeholder="Brief description of the laptop..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Stock Status</label>
+            <select id="pStock">
+              <option value="instock">In Stock</option>
+              <option value="limited">Limited Stock</option>
+              <option value="outofstock">Out of Stock</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary full-width"><i class="fas fa-plus"></i> Add Product</button>
+        </form>
+      </div>
+
+      <!-- Product List -->
+      <div class="admin-list-card">
+        <h2><i class="fas fa-list"></i> Product Inventory (<span id="adminCount">0</span>)</h2>
+        <div class="admin-search">
+          <input type="text" placeholder="Search products..." oninput="filterAdminList(this.value)"/>
+        </div>
+        <div id="adminProductList" class="admin-product-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div id="loginModal" class="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="modal-form">
+      <div class="modal-logo"><i class="fas fa-laptop"></i><span>MSK LAPTOPS</span></div>
+      <h2>Welcome Back</h2>
+      <p class="modal-sub">Login to manage products</p>
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password"/>
+      </div>
+      <div id="loginError" class="error-msg" style="display:none"><i class="fas fa-exclamation-circle"></i> Invalid credentials</div>
+      <button class="btn-primary full-width" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <p class="modal-footer-text">Switch to <a href="#" onclick="showRegister()">Create Account</a></p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="modal-form" style="display:none">
+      <div class="modal-logo"><i class="fas fa-laptop"></i><span>MSK LAPTOPS</span></div>
+      <h2>Create Account</h2>
+      <p class="modal-sub">Register as a store manager</p>
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="regName" placeholder="Your name"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-at"></i> Username</label>
+        <input type="text" id="regUsername" placeholder="Choose username"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="regPassword" placeholder="Choose password"/>
+      </div>
+      <div id="registerError" class="error-msg" style="display:none"></div>
+      <div id="registerSuccess" class="success-msg" style="display:none"></div>
+      <button class="btn-primary full-width" onclick="doRegister()"><i class="fas fa-user-plus"></i> Register</button>
+      <p class="modal-footer-text">Already have account? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div id="toast" class="toast"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><i class="fas fa-laptop"></i> MSK <strong>LAPTOPS</strong></div>
+      <p>Your trusted laptop store in Kinniya, Sri Lanka. Genuine products, best prices.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/94752646768" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:munawfersasni@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About Us</a>
+      <a href="https://wa.me/94752646768" target="_blank">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p><i class="fab fa-whatsapp"></i> +94 752 646 768</p>
+      <p><i class="fas fa-envelope"></i> munawfersasni@gmail.com</p>
+      <p><i class="fas fa-map-marker-alt"></i> Kurijakerny-01, Kinniya</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 MSK LAPTOPS. All rights reserved. | Kinniya, Sri Lanka</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
